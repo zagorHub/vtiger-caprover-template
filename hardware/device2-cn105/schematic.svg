@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" font-family="system-ui,Segoe UI,Arial,sans-serif">
+  <style>
+    .wire{stroke:#222;stroke-width:2.5;fill:none}
+    .p12{stroke:#e65100;stroke-width:2.5;fill:none}
+    .p5{stroke:#c62828;stroke-width:2.5;fill:none}
+    .p33{stroke:#6a1b9a;stroke-width:2.5;fill:none}
+    .gnd{stroke:#1565c0;stroke-width:2.5;fill:none}
+    .tx{stroke:#2e7d32;stroke-width:2.5;fill:none}
+    .rx{stroke:#00838f;stroke-width:2.5;fill:none}
+    .ic{fill:#eceff1;stroke:#222;stroke-width:2}
+    .box{fill:#fff;stroke:#222;stroke-width:2}
+    .lbl{font-size:14px;fill:#111}
+    .pin{font-size:11.5px;fill:#111}
+    .title{font-size:20px;font-weight:700;fill:#111}
+    .sub{font-size:13px;fill:#555}
+    .node{fill:#222}
+  </style>
+
+  <rect x="0" y="0" width="940" height="600" fill="#ffffff"/>
+  <text x="26" y="34" class="title">Dispositivo 2 — Interfaccia diretta CN105 (ESP32)</text>
+  <text x="26" y="56" class="sub">Level shifter 5 V ↔ 3,3 V sulle linee seriali. TX/RX incrociati. Alimentazione dal pin 12 V.</text>
+
+  <!-- ================= CN105 connector ================= -->
+  <rect x="30" y="120" width="150" height="260" rx="8" class="ic"/>
+  <text x="105" y="112" class="lbl" text-anchor="middle" font-weight="700">CN105 (scheda unità)</text>
+  <!-- pins -->
+  <g class="pin">
+    <line x1="180" y1="150" x2="220" y2="150" class="p12"/><text x="70" y="154">pin1 12V</text>
+    <line x1="180" y1="195" x2="220" y2="195" class="gnd"/><text x="70" y="199">pin2 GND</text>
+    <line x1="180" y1="240" x2="220" y2="240" class="p5"/><text x="70" y="244">pin3 5V</text>
+    <line x1="180" y1="285" x2="220" y2="285" class="tx"/><text x="70" y="289">pin4 TX</text>
+    <line x1="180" y1="330" x2="220" y2="330" class="rx"/><text x="70" y="334">pin5 RX</text>
+  </g>
+
+  <!-- ================= Buck 12V->5V ================= -->
+  <rect x="250" y="120" width="140" height="90" rx="8" class="box"/>
+  <text x="320" y="150" class="lbl" text-anchor="middle">Buck DC-DC</text>
+  <text x="320" y="170" class="pin" text-anchor="middle">12 V → 5,0 V</text>
+  <text x="320" y="192" class="pin" text-anchor="middle" fill="#e65100">MP1584 / Mini-360</text>
+  <!-- 12V into buck -->
+  <line x1="220" y1="150" x2="250" y2="150" class="p12"/>
+  <!-- buck GND -->
+  <line x1="250" y1="200" x2="235" y2="200" class="gnd"/>
+  <line x1="235" y1="200" x2="235" y2="195" class="gnd"/>
+  <!-- 5V out of buck to ESP VIN -->
+  <line x1="390" y1="150" x2="720" y2="150" class="p5"/>
+  <text x="540" y="142" class="pin" fill="#c62828">5 V → VIN ESP32</text>
+  <!-- filter cap -->
+  <line x1="470" y1="150" x2="470" y2="185" class="p5"/>
+  <line x1="458" y1="185" x2="482" y2="185" class="wire"/>
+  <line x1="458" y1="192" x2="482" y2="192" class="wire" stroke-width="4"/>
+  <line x1="470" y1="192" x2="470" y2="470" class="gnd"/>
+  <text x="486" y="182" class="pin">470–1000 µF</text>
+
+  <!-- ================= GND rail ================= -->
+  <line x1="220" y1="195" x2="235" y2="195" class="gnd"/>
+  <line x1="235" y1="470" x2="820" y2="470" class="gnd"/>
+  <line x1="235" y1="195" x2="235" y2="470" class="gnd"/>
+  <text x="600" y="490" class="pin" fill="#1565c0">GND comune (unità + buck + level shifter + ESP32)</text>
+
+  <!-- ================= Level shifter ================= -->
+  <rect x="430" y="240" width="180" height="150" rx="8" class="box"/>
+  <text x="520" y="230" class="lbl" text-anchor="middle" font-weight="700">Level shifter (BSS138)</text>
+  <line x1="520" y1="248" x2="520" y2="382" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="475" y="262" class="pin" text-anchor="middle" fill="#c62828">HV (5V)</text>
+  <text x="566" y="262" class="pin" text-anchor="middle" fill="#6a1b9a">LV (3V3)</text>
+
+  <!-- HVcc from pin3 5V -->
+  <line x1="220" y1="240" x2="430" y2="240" class="p5"/>
+  <text x="300" y="234" class="pin" fill="#c62828">HVcc = 5 V (pin3)</text>
+  <!-- HV1 <- pin4 TX -->
+  <line x1="220" y1="285" x2="430" y2="285" class="tx"/>
+  <text x="360" y="300" class="pin" fill="#2e7d32">HV1 ◄ TX unità</text>
+  <!-- HV2 -> pin5 RX -->
+  <line x1="220" y1="330" x2="430" y2="330" class="rx"/>
+  <text x="360" y="345" class="pin" fill="#00838f">HV2 ► RX unità</text>
+  <!-- GND to shifter -->
+  <line x1="430" y1="365" x2="410" y2="365" class="gnd"/>
+  <line x1="410" y1="365" x2="410" y2="470" class="gnd"/>
+
+  <!-- ================= ESP32 ================= -->
+  <rect x="720" y="130" width="180" height="300" rx="8" class="ic"/>
+  <text x="810" y="122" class="lbl" text-anchor="middle" font-weight="700">ESP32</text>
+  <text x="810" y="290" class="pin" text-anchor="middle" fill="#607d8b">WROOM-32</text>
+
+  <!-- VIN 5V -->
+  <line x1="700" y1="150" x2="720" y2="150" class="p5"/>
+  <text x="716" y="146" class="pin" text-anchor="end">VIN</text>
+  <!-- 3V3 out to LV cc -->
+  <line x1="720" y1="205" x2="660" y2="205" class="p33"/>
+  <line x1="660" y1="205" x2="660" y2="270" class="p33"/>
+  <line x1="660" y1="270" x2="610" y2="270" class="p33"/>
+  <text x="716" y="201" class="pin" text-anchor="end">3V3</text>
+  <text x="612" y="264" class="pin" fill="#6a1b9a">LVcc = 3V3</text>
+  <!-- GND -->
+  <line x1="720" y1="260" x2="700" y2="260" class="gnd"/>
+  <line x1="700" y1="260" x2="700" y2="470" class="gnd"/>
+  <text x="716" y="256" class="pin" text-anchor="end">GND</text>
+  <!-- GPIO16 RX2 <- LV1 -->
+  <line x1="610" y1="300" x2="680" y2="300" class="tx"/>
+  <line x1="680" y1="300" x2="680" y2="330" class="tx"/>
+  <line x1="680" y1="330" x2="720" y2="330" class="tx"/>
+  <text x="716" y="326" class="pin" text-anchor="end">GPIO16 (RX2)</text>
+  <text x="624" y="294" class="pin" fill="#2e7d32">LV1</text>
+  <!-- GPIO17 TX2 -> LV2 -->
+  <line x1="610" y1="345" x2="660" y2="345" class="rx"/>
+  <line x1="660" y1="345" x2="660" y2="380" class="rx"/>
+  <line x1="660" y1="380" x2="720" y2="380" class="rx"/>
+  <text x="716" y="376" class="pin" text-anchor="end">GPIO17 (TX2)</text>
+  <text x="624" y="339" class="pin" fill="#00838f">LV2</text>
+
+  <!-- ================= Legend ================= -->
+  <rect x="30" y="430" width="185" height="150" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="45" y="452" class="pin" font-weight="700">Legenda</text>
+  <line x1="45" y1="468" x2="75" y2="468" class="p12"/><text x="82" y="472" class="pin">12 V</text>
+  <line x1="45" y1="488" x2="75" y2="488" class="p5"/><text x="82" y="492" class="pin">5 V</text>
+  <line x1="45" y1="508" x2="75" y2="508" class="p33"/><text x="82" y="512" class="pin">3,3 V</text>
+  <line x1="45" y1="528" x2="75" y2="528" class="gnd"/><text x="82" y="532" class="pin">GND</text>
+  <line x1="45" y1="548" x2="75" y2="548" class="tx"/><text x="82" y="552" class="pin">TX unità → RX ESP32</text>
+  <line x1="45" y1="568" x2="75" y2="568" class="rx"/><text x="82" y="572" class="pin">TX ESP32 → RX unità</text>
+
+  <text x="250" y="558" class="sub">⚠ Verifica 12 V tra pin1 e pin2 col multimetro prima di collegare. UART: 2400 baud, 8E1.</text>
+</svg>

@@ -23,6 +23,10 @@ Costo indicativo: **8–12 €**.
 
 ## Schema di collegamento
 
+![Schema Dispositivo 1 IR](schematic.svg)
+
+Versione ASCII equivalente:
+
 ```
                         +5V (VIN/5V della ESP32)
                           │

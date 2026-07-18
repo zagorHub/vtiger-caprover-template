@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" font-family="system-ui,Segoe UI,Arial,sans-serif">
+  <style>
+    .wire{stroke:#222;stroke-width:2.5;fill:none}
+    .rail5{stroke:#c62828;stroke-width:2.5;fill:none}
+    .railg{stroke:#1565c0;stroke-width:2.5;fill:none}
+    .comp{fill:#fff;stroke:#222;stroke-width:2}
+    .ic{fill:#eceff1;stroke:#222;stroke-width:2}
+    .lbl{font-size:14px;fill:#111}
+    .pin{font-size:12px;fill:#111}
+    .title{font-size:20px;font-weight:700;fill:#111}
+    .sub{font-size:13px;fill:#555}
+    .node{fill:#222}
+    .red{fill:#c62828;font-size:13px}
+    .blue{fill:#1565c0;font-size:13px}
+  </style>
+
+  <rect x="0" y="0" width="820" height="520" fill="#ffffff"/>
+  <text x="30" y="36" class="title">Dispositivo 1 — Emettitore IR (ESP32 + LED 940 nm)</text>
+  <text x="30" y="58" class="sub">GPIO4 pilota un transistor NPN che accende il LED infrarosso a 38 kHz.</text>
+
+  <!-- ESP32 -->
+  <rect x="40" y="150" width="170" height="230" rx="8" class="ic"/>
+  <text x="125" y="140" class="lbl" text-anchor="middle" font-weight="700">ESP32</text>
+  <text x="125" y="270" class="pin" text-anchor="middle" fill="#607d8b">WROOM-32</text>
+  <!-- ESP32 pins (right side) -->
+  <line x1="210" y1="200" x2="250" y2="200" class="wire"/>
+  <text x="205" y="196" class="pin" text-anchor="end">GPIO4</text>
+  <line x1="210" y1="270" x2="250" y2="270" class="rail5"/>
+  <text x="205" y="266" class="pin" text-anchor="end">5V / VIN</text>
+  <line x1="210" y1="340" x2="250" y2="340" class="railg"/>
+  <text x="205" y="336" class="pin" text-anchor="end">GND</text>
+
+  <!-- 5V rail (top) -->
+  <line x1="250" y1="90" x2="770" y2="90" class="rail5"/>
+  <line x1="250" y1="270" x2="250" y2="90" class="rail5"/>
+  <text x="600" y="82" class="red">+5 V</text>
+
+  <!-- GND rail (bottom) -->
+  <line x1="250" y1="440" x2="770" y2="440" class="railg"/>
+  <line x1="250" y1="340" x2="250" y2="440" class="railg"/>
+  <text x="600" y="462" class="blue">GND</text>
+
+  <!-- R1 base resistor -->
+  <line x1="250" y1="200" x2="330" y2="200" class="wire"/>
+  <rect x="330" y="188" width="70" height="24" class="comp"/>
+  <text x="365" y="180" class="lbl" text-anchor="middle">R1 1 kΩ</text>
+  <line x1="400" y1="200" x2="470" y2="200" class="wire"/>
+
+  <!-- Transistor 2N2222 -->
+  <circle cx="520" cy="300" r="34" class="comp"/>
+  <text x="520" y="360" class="lbl" text-anchor="middle">Q1  2N2222</text>
+  <!-- base line -->
+  <line x1="470" y1="200" x2="470" y2="300" class="wire"/>
+  <line x1="470" y1="300" x2="498" y2="300" class="wire"/>
+  <line x1="498" y1="282" x2="498" y2="318" class="wire" stroke-width="4"/>
+  <text x="462" y="292" class="pin" text-anchor="end">B</text>
+  <!-- collector (up) -->
+  <line x1="512" y1="286" x2="538" y2="266" class="wire"/>
+  <line x1="536" y1="268" x2="560" y2="240" class="wire"/>
+  <text x="560" y="252" class="pin">C</text>
+  <line x1="560" y1="240" x2="560" y2="210" class="wire"/>
+  <!-- emitter (down) -->
+  <line x1="512" y1="314" x2="538" y2="334" class="wire"/>
+  <line x1="536" y1="332" x2="560" y2="360" class="wire"/>
+  <text x="560" y="352" class="pin">E</text>
+  <line x1="560" y1="360" x2="560" y2="440" class="wire"/>
+  <circle cx="560" cy="440" r="3.5" class="node"/>
+
+  <!-- LED + R2 to 5V -->
+  <line x1="560" y1="210" x2="560" y2="185" class="wire"/>
+  <!-- LED symbol -->
+  <polygon points="545,185 575,185 560,160" fill="#fff" stroke="#222" stroke-width="2"/>
+  <line x1="545" y1="160" x2="575" y2="160" class="wire"/>
+  <text x="590" y="178" class="pin">LED IR</text>
+  <text x="590" y="194" class="pin" fill="#777">940 nm</text>
+  <!-- LED arrows (emission) -->
+  <line x1="578" y1="168" x2="592" y2="158" stroke="#c62828" stroke-width="1.6"/>
+  <line x1="586" y1="176" x2="600" y2="166" stroke="#c62828" stroke-width="1.6"/>
+  <line x1="560" y1="160" x2="560" y2="132" class="wire"/>
+  <!-- R2 -->
+  <rect x="525" y="108" width="70" height="24" class="comp"/>
+  <text x="560" y="102" class="lbl" text-anchor="middle">R2 47 Ω</text>
+  <line x1="560" y1="108" x2="560" y2="90" class="rail5"/>
+  <circle cx="560" cy="90" r="3.5" fill="#c62828"/>
+
+  <!-- Legend -->
+  <rect x="640" y="150" width="150" height="120" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="655" y="172" class="pin" font-weight="700">Legenda</text>
+  <line x1="655" y1="190" x2="685" y2="190" class="rail5"/><text x="692" y="194" class="pin">+5 V</text>
+  <line x1="655" y1="212" x2="685" y2="212" class="railg"/><text x="692" y="216" class="pin">GND</text>
+  <line x1="655" y1="234" x2="685" y2="234" class="wire"/><text x="692" y="238" class="pin">segnale</text>
+  <text x="655" y="260" class="pin" fill="#777">Anodo LED → R2 → 5V</text>
+</svg>

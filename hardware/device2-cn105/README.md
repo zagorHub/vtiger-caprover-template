@@ -45,6 +45,10 @@ Guardando il connettore sulla scheda (5 pin in fila):
 
 ## Schema di collegamento
 
+![Schema Dispositivo 2 CN105](schematic.svg)
+
+Versione ASCII equivalente:
+
 ```
  CN105 (scheda unità interna)                 ESP32 (3,3 V logic)
  ┌───────────────────────┐
