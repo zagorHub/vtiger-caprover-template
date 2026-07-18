@@ -1,0 +1,73 @@
+# =====================================================================
+# Dispositivo 2 (CN105 diretto) via ESPHome — Mitsubishi MSZ-GA25VA
+# ---------------------------------------------------------------------
+# Si collega al connettore di servizio CN105 e LEGGE lo stato reale:
+# acceso/spento, temperatura ambiente, modalita', stato operativo.
+#
+# Usa il componente esterno "mitsubishiheatpump" (SwiCago/HeatPump)
+# di geoffdavis. In alternativa esiste il piu' recente "mitsubishi_uart".
+#
+# Uso:
+#   1. Copia secrets.example.yaml in secrets.yaml e compila.
+#   2. esphome run mitsubishi-cn105.yaml
+# =====================================================================
+substitutions:
+  device_name: mitsubishi-cn105
+  friendly_name: "Clima Mitsubishi CN105"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+external_components:
+  - source: github://geoffdavis/esphome-mitsubishiheatpump
+    refresh: 7d
+
+logger:
+  # Il logger UART0 non interferisce: usiamo UART1 (custom) per il CN105.
+  baud_rate: 115200
+api:
+  encryption:
+    key: !secret api_key
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${device_name} fallback"
+    password: !secret fallback_password
+
+# UART verso il CN105 (via level shifter 5V<->3.3V).
+#   tx_pin GPIO17 -> CN105 pin 5 (RX unita')
+#   rx_pin GPIO16 <- CN105 pin 4 (TX unita')
+uart:
+  id: hp_uart
+  baud_rate: 2400
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+
+climate:
+  - platform: mitsubishi_heatpump
+    name: "Climatizzatore"
+    hardware_uart: hp_uart      # per alcune board: usare uart_id: hp_uart
+    update_interval: 500ms
+    id: hp_climate
+    # Espone gia' current_temperature (temperatura ambiente reale) e
+    # lo stato acceso/spento come climate.mode (off = spento).
+
+# Sensore binario "Acceso/Spento" ricavato dalla modalita' del climate:
+# mode diverso da OFF -> il climatizzatore e' acceso.
+binary_sensor:
+  - platform: template
+    name: "Climatizzatore acceso"
+    device_class: running
+    lambda: |-
+      return id(hp_climate).mode != climate::CLIMATE_MODE_OFF;
