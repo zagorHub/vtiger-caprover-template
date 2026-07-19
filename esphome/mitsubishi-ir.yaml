@@ -1,0 +1,55 @@
+# =====================================================================
+# Dispositivo 1 (IR) via ESPHome — Mitsubishi MSZ-GA25VA
+# ---------------------------------------------------------------------
+# Soluzione "no-code": usa il componente climate IR nativo di ESPHome.
+# Controlla il clima via infrarossi. NON legge lo stato reale.
+#
+# Uso:
+#   1. Copia secrets.example.yaml in secrets.yaml e compila.
+#   2. esphome run mitsubishi-ir.yaml
+# =====================================================================
+substitutions:
+  device_name: mitsubishi-ir
+  friendly_name: "Clima Mitsubishi IR"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+api:
+  encryption:
+    key: !secret api_key
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${device_name} fallback"
+    password: !secret fallback_password
+
+# Uscita IR: GPIO4 -> transistor -> LED IR 940 nm (vedi hardware/device1-ir)
+remote_transmitter:
+  pin: GPIO4
+  carrier_duty_percent: 50%   # 33% se usi un semplice driver a transistor
+
+climate:
+  - platform: mitsubishi
+    name: "Climatizzatore"
+    # La serie MSZ-GA usa il protocollo IR Mitsubishi standard supportato qui.
+    # Opzioni utili:
+    supports_heat: true
+    supports_cool: true
+    supports_dry: true
+    supports_fan_only: true
+    # set_fan_mode: 4levels   # decommenta per 4 velocita' ventola esplicite
+    # horizontal_default: left
+    # vertical_default: up
